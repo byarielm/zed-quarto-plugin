@@ -1,112 +1,170 @@
 [
   {
     "label": "Quarto: Preview document",
-    "command": "quarto preview \"$ZED_FILE\"",
+    "command": "quarto preview \"$QMD_FILE\"",
+    "env": {
+      "QMD_FILE": "$ZED_FILE"
+    },
+    "reveal": "no_focus",
+    "allow_concurrent_runs": true,
+    "save": "current"
+  },
+  {
+    "label": "Quarto: Preview draft (HTML, no code)",
+    "command": "quarto preview \"$QMD_FILE\" --to html --no-execute",
+    "env": {
+      "QMD_FILE": "$ZED_FILE"
+    },
     "reveal": "no_focus",
     "allow_concurrent_runs": true,
     "save": "current"
   },
   {
     "label": "Quarto: Preview document (HTML)",
-    "command": "quarto preview \"$ZED_FILE\" --to html",
+    "command": "quarto preview \"$QMD_FILE\" --to html",
+    "env": {
+      "QMD_FILE": "$ZED_FILE"
+    },
     "reveal": "no_focus",
     "allow_concurrent_runs": true,
     "save": "current"
   },
   {
     "label": "Quarto: Preview document (PDF)",
-    "command": "quarto preview \"$ZED_FILE\" --to pdf",
+    "command": "quarto preview \"$QMD_FILE\" --to pdf",
+    "env": {
+      "QMD_FILE": "$ZED_FILE"
+    },
     "reveal": "no_focus",
     "allow_concurrent_runs": true,
     "save": "current"
   },
   {
     "label": "Quarto: Render document",
-    "command": "quarto render \"$ZED_FILE\"",
+    "command": "quarto render \"$QMD_FILE\"",
+    "env": {
+      "QMD_FILE": "$ZED_FILE"
+    },
     "reveal": "no_focus",
     "allow_concurrent_runs": true,
     "save": "current"
   },
   {
     "label": "Quarto: Render document (all formats)",
-    "command": "quarto render \"$ZED_FILE\" --to all",
+    "command": "quarto render \"$QMD_FILE\" --to all",
+    "env": {
+      "QMD_FILE": "$ZED_FILE"
+    },
     "reveal": "no_focus",
     "allow_concurrent_runs": true,
     "save": "current"
   },
   {
     "label": "Quarto: Render document (HTML)",
-    "command": "quarto render \"$ZED_FILE\" --to html",
+    "command": "quarto render \"$QMD_FILE\" --to html",
+    "env": {
+      "QMD_FILE": "$ZED_FILE"
+    },
     "reveal": "no_focus",
     "allow_concurrent_runs": true,
     "save": "current"
   },
   {
     "label": "Quarto: Render document (PDF)",
-    "command": "quarto render \"$ZED_FILE\" --to pdf",
+    "command": "quarto render \"$QMD_FILE\" --to pdf",
+    "env": {
+      "QMD_FILE": "$ZED_FILE"
+    },
     "reveal": "no_focus",
     "allow_concurrent_runs": true,
     "save": "current"
   },
   {
     "label": "Quarto: Render document (Word)",
-    "command": "quarto render \"$ZED_FILE\" --to docx",
+    "command": "quarto render \"$QMD_FILE\" --to docx",
+    "env": {
+      "QMD_FILE": "$ZED_FILE"
+    },
     "reveal": "no_focus",
     "allow_concurrent_runs": true,
     "save": "current"
   },
   {
     "label": "Quarto: Render document (Typst)",
-    "command": "quarto render \"$ZED_FILE\" --to typst",
+    "command": "quarto render \"$QMD_FILE\" --to typst",
+    "env": {
+      "QMD_FILE": "$ZED_FILE"
+    },
     "reveal": "no_focus",
     "allow_concurrent_runs": true,
     "save": "current"
   },
   {
     "label": "Quarto: Render document (Reveal.js)",
-    "command": "quarto render \"$ZED_FILE\" --to revealjs",
+    "command": "quarto render \"$QMD_FILE\" --to revealjs",
+    "env": {
+      "QMD_FILE": "$ZED_FILE"
+    },
     "reveal": "no_focus",
     "allow_concurrent_runs": true,
     "save": "current"
   },
   {
     "label": "Quarto: Render document (refresh cache)",
-    "command": "quarto render \"$ZED_FILE\" --cache-refresh",
+    "command": "quarto render \"$QMD_FILE\" --cache-refresh",
+    "env": {
+      "QMD_FILE": "$ZED_FILE"
+    },
     "reveal": "no_focus",
     "allow_concurrent_runs": true,
     "save": "current"
   },
   {
     "label": "Quarto: Render document (skip code execution)",
-    "command": "quarto render \"$ZED_FILE\" --no-execute",
+    "command": "quarto render \"$QMD_FILE\" --no-execute",
+    "env": {
+      "QMD_FILE": "$ZED_FILE"
+    },
     "reveal": "no_focus",
     "allow_concurrent_runs": true,
     "save": "current"
   },
   {
     "label": "Quarto: Render project",
-    "command": "d=\"$ZED_DIRNAME\"; until [ -f \"$d/_quarto.yml\" ] || [ -f \"$d/_quarto.yaml\" ]; do [ \"$d\" = / ] && { echo \"No _quarto.yml in or above $ZED_DIRNAME\"; exit 1; }; d=$(dirname \"$d\"); done; cd \"$d\" && quarto render",
+    "command": "d=\"$QMD_DIR\"; until [ -f \"$d/_quarto.yml\" ] || [ -f \"$d/_quarto.yaml\" ]; do [ \"$d\" = / ] && { echo \"No _quarto.yml in or above $QMD_DIR\"; exit 1; }; d=$(dirname \"$d\"); done; cd \"$d\" && quarto render",
+    "env": {
+      "QMD_DIR": "$ZED_DIRNAME"
+    },
     "reveal": "no_focus",
     "allow_concurrent_runs": true,
     "save": "all"
   },
   {
     "label": "Quarto: Preview project",
-    "command": "d=\"$ZED_DIRNAME\"; until [ -f \"$d/_quarto.yml\" ] || [ -f \"$d/_quarto.yaml\" ]; do [ \"$d\" = / ] && { echo \"No _quarto.yml in or above $ZED_DIRNAME\"; exit 1; }; d=$(dirname \"$d\"); done; cd \"$d\" && quarto preview",
+    "command": "d=\"$QMD_DIR\"; until [ -f \"$d/_quarto.yml\" ] || [ -f \"$d/_quarto.yaml\" ]; do [ \"$d\" = / ] && { echo \"No _quarto.yml in or above $QMD_DIR\"; exit 1; }; d=$(dirname \"$d\"); done; cd \"$d\" && quarto preview",
+    "env": {
+      "QMD_DIR": "$ZED_DIRNAME"
+    },
     "reveal": "no_focus",
     "allow_concurrent_runs": true,
     "save": "all"
   },
   {
     "label": "Quarto: Preview project (full render)",
-    "command": "d=\"$ZED_DIRNAME\"; until [ -f \"$d/_quarto.yml\" ] || [ -f \"$d/_quarto.yaml\" ]; do [ \"$d\" = / ] && { echo \"No _quarto.yml in or above $ZED_DIRNAME\"; exit 1; }; d=$(dirname \"$d\"); done; cd \"$d\" && quarto preview --render all",
+    "command": "d=\"$QMD_DIR\"; until [ -f \"$d/_quarto.yml\" ] || [ -f \"$d/_quarto.yaml\" ]; do [ \"$d\" = / ] && { echo \"No _quarto.yml in or above $QMD_DIR\"; exit 1; }; d=$(dirname \"$d\"); done; cd \"$d\" && quarto preview --render all",
+    "env": {
+      "QMD_DIR": "$ZED_DIRNAME"
+    },
     "reveal": "no_focus",
     "allow_concurrent_runs": true,
     "save": "all"
   },
   {
     "label": "Quarto: Save document as .ipynb (convert)",
-    "command": "f=\"$ZED_FILE\"; o=\"${f%.*}.ipynb\"; [ ! -e \"$o\" ] || { echo \"Not overwriting existing $o\"; exit 1; }; quarto convert \"$f\" --output \"$o\"",
+    "command": "f=\"$QMD_FILE\"; o=\"${f%.*}.ipynb\"; [ ! -e \"$o\" ] || { echo \"Not overwriting existing $o\"; exit 1; }; quarto convert \"$f\" --output \"$o\"",
+    "env": {
+      "QMD_FILE": "$ZED_FILE"
+    },
     "save": "current"
   },
   {

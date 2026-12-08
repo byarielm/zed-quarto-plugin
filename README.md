@@ -57,6 +57,7 @@ The extension bundles tasks for rendering and previewing in
 | Task | Command |
 | --- | --- |
 | Preview document | `quarto preview <file>`, also as `--to html` and `--to pdf` |
+| Preview draft (HTML, no code) | `quarto preview <file> --to html --no-execute` |
 | Render document | `quarto render <file>` |
 | Render document (format) | `--to` `all`, `html`, `pdf`, `docx`, `typst` or `revealjs` |
 | Render document (refresh cache) | `quarto render <file> --cache-refresh` |
@@ -68,6 +69,13 @@ The extension bundles tasks for rendering and previewing in
 
 Behaviour to know about:
 
+- Draft preview reloads the browser on save without running chunks. It still renders HTML,
+  does not use live Jupyter REPL outputs, and can create or replace the usual output, including
+  in a project's configured `output-dir`. Use a scratch project if that directory contains
+  published artifacts.
+- With Quarto 1.9.36 and knitr on Linux, **Render document (refresh cache)** can leave the
+  cache unchanged when the `.qmd` filename contains spaces. This also occurs with Quarto's
+  CLI directly; use a filename without spaces if you rely on the refresh task.
 - Bundled tasks are listed only while a Quarto buffer is active, so they don't appear in
   `_quarto.yml` or `.ipynb` files.
 - Project tasks search upward from the active file and run in the nearest folder with a
@@ -79,7 +87,8 @@ Behaviour to know about:
   previewing another file replaces the running preview.
 - The convert task refuses to overwrite an existing `.ipynb`, because `quarto convert` otherwise
   replaces it silently.
-- Project and convert tasks use POSIX shell syntax, so they need a shell such as zsh or bash.
+- Tasks pass the active path as an environment variable, then quote it in the shell. The
+  commands use POSIX shell syntax (for example, bash or zsh); Windows shells are not tested.
 - Zed ignores the order in `tasks.json`. It lists recently used tasks first, then tasks using
   more `ZED_*` variables, then sorts by label. To keep Preview document at the top of a fresh
   list, no task should use more variables than it does, and the convert task's label should sort
