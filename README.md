@@ -34,7 +34,7 @@ To get the upgrades, use the manual installation approach.
 
 1. Clone this repository:
    ```bash
-   git clone https://github.com/prefrontal-systems/zed-quarto-plugin.git
+   git clone https://github.com/byarielm/zed-quarto-plugin.git
    ```
 2. Open Zed
 3. Open the Command Palette (`Cmd+Shift+P`)
@@ -57,6 +57,7 @@ The extension bundles tasks for rendering and previewing in [`languages/quarto/t
 | Task | Command |
 | --- | --- |
 | Preview document | `quarto preview <file>`, also as `--to html` and `--to pdf` |
+| Preview draft (HTML, no code) | `quarto preview <file> --to html --no-execute` |
 | Render document | `quarto render <file>` |
 | Render document (format) | `--to` `all`, `html`, `pdf`, `docx`, `typst` or `revealjs` |
 | Render document (refresh cache) | `quarto render <file> --cache-refresh` |
@@ -68,12 +69,15 @@ The extension bundles tasks for rendering and previewing in [`languages/quarto/t
 
 Behaviour to know about:
 
+- Draft preview reloads the browser on save without running chunks. It does not use live Jupyter REPL outputs and is **not read-only**: it can replace HTML in the project's configured `output-dir`.
+- Normal **Render document** uses Quarto's configured output format and execution policy.
+- With Quarto 1.9.36 and knitr on Linux, cache refresh can leave the cache unchanged when the `.qmd` filename contains spaces. The same happens when running Quarto directly.
 - Bundled tasks are listed only while a Quarto buffer is active, so they don't appear in `_quarto.yml` or `.ipynb` files.
 - Project tasks search upward from the active file and run in the nearest folder with a `_quarto.yml` or `_quarto.yaml`, so projects in subfolders work. They stop with a message if there is none.
 - Preview project needs a project type that supports it, such as a website or book. A `default` project also needs an index file, otherwise Quarto stops with an error.
-- Spawning a running task again restarts it. All document previews share one task per format, so previewing another file replaces the running preview.
+- To stop a preview, focus its task terminal and press Ctrl+C. Spawn the task again to restart it.
 - The convert task refuses to overwrite an existing `.ipynb`, because `quarto convert` otherwise replaces it silently.
-- Project and convert tasks use POSIX shell syntax, so they need a shell such as zsh or bash.
+- Paths are passed through environment variables so the shell treats filenames as data. The tasks use POSIX shell syntax; Windows shells are not tested.
 - Zed ignores the order in `tasks.json`. It lists recently used tasks first, then tasks using more `ZED_*` variables, then sorts by label. To keep Preview document at the top of a fresh list, no task should use more variables than it does, and the convert task's label should sort after the Render tasks.
 
 ### Using the tasks without the extension
@@ -123,3 +127,4 @@ MIT
 
 - Uses [tree-sitter-markdown](https://github.com/tree-sitter-grammars/tree-sitter-markdown) grammar
 - Built by [Prefrontal Systems](https://prefrontal.systems)
+- Task menu adapted from Francisco Wilhelm’s [PR #4](https://github.com/prefrontal-systems/zed-quarto-plugin/pull/4).
